@@ -36,11 +36,9 @@ def signup(request):
 
 @login_required
 def tasks(request):
-    query = request.GET.get('q', '')
     tasks = Task.objects.filter(user=request.user, datecompleted__isnull=True)
-    if query:
-        tasks = tasks.filter(title__yaicontains=query)
-    return render(request, 'tasks.html', {'tasks': tasks})
+    return render(request, 'tasks.html', {'tasks': tasks, 'tipopagina': 'Tareas Pendientes'})
+
 @login_required
 def tasks_completed(request):
     tasks = Task.objects.filter(user=request.user, datecompleted__isnull=False).order_by('-datecompleted')
